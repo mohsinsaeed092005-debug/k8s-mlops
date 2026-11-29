@@ -6,6 +6,11 @@ node_modules/
 __pycache__/
 *.py[cod]
 
+# Local credentials and environment variables
+.env
+.env.*
+!.env.example
+
 # Terraform working data and state
 terraform/.terraform/
 terraform/terraform.tfstate
