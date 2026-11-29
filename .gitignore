@@ -1,6 +1,8 @@
 # Local Python environments and caches
 .venv/
 venv/
+node_modules/
+.vercel/
 __pycache__/
 *.py[cod]
 

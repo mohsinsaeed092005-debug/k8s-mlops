@@ -1,0 +1,9 @@
+{
+  "name": "iris-mlops-predictor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-friendly Iris prediction app and Vercel inference API",
+  "engines": {
+    "node": "22.x"
+  }
+}

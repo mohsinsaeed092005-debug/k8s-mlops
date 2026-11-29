@@ -110,6 +110,19 @@ bash scripts/demo.sh
 
 Choose `1` to start/check the `mlops` cluster, open Kubeflow UI, MLflow, and serving health in the browser, and check Jenkins. Kubeflow UI is at `http://127.0.0.1:8889`; its API remains forwarded on `8888` for pipeline submissions. Choose `5` to run a sample prediction and test the Nginx ingress; choose `6` to compile and submit a fresh pipeline run; choose `8` to open a browser page with a form that sends prediction requests. Port-forwards stay running in the background. Serving health is forwarded on port `8082`; Jenkins is opened using the current WSL IP on port `8080`. If Jenkins is stopped, choose `4`; the menu prints `sudo service jenkins start`.
 
+## Public mobile frontend on Vercel
+
+The Vercel app consists of `public/index.html` and the same-origin Node functions in `api/`. The production Random Forest is exported from the current MLflow `production` alias into `models/iris_vercel_forest.json`; the function evaluates that compact tree data directly, so public predictions do not call Minikube, MLflow, or the developer's laptop. The page accepts four centimeter measurements and derives the six extra features before prediction. No API URL or CORS configuration is needed because the page and API deploy together.
+
+To refresh the Vercel model after a new successful Jenkins promotion, run this from WSL while the cluster is available:
+
+```bash
+cd ~/k8s-mlops
+bash scripts/export_vercel_model_from_cluster.sh
+```
+
+Then commit and push the changed `models/iris_vercel_forest.json` with the frontend/API changes. In Vercel, import the GitHub repository `mohsinsaeed092005-debug/k8s-mlops`, set the project root to `.`, framework preset to `Other`, and output directory to `public`; leave the build command empty. Vercel discovers the API functions from `api/`. Once deployed, the Vercel URL works from phones while the Vercel deployment is available, even when Minikube and the laptop are off. The public API can be checked with `GET /api/health` and `POST /api/predict` using `{"measurements":[5.1,3.5,1.4,0.2]}`.
+
 ## Project state and operational notes
 
 - `terraform/main.tf` uses a local-exec provisioner that starts Minikube and also deletes the cluster when Terraform destroys that resource. Do not run `terraform destroy` against the live cluster.
