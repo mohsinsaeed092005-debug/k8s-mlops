@@ -92,6 +92,17 @@
       .submit-button:disabled { cursor: wait; opacity: .72; }
       .submit-arrow { color: var(--leaf); font-size: 20px; line-height: 12px; }
       .form-footnote { margin: 12px 0 0; color: #929c92; font-size: 10px; line-height: 1.5; text-align: center; }
+      .advanced-section { margin: 58px 0 44px; padding: 30px 0; border-top: 1px solid var(--line); }
+      .advanced-card { margin-top: 20px; padding: clamp(22px, 3.4vw, 36px); }
+      .advanced-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; margin-top: 22px; }
+      .advanced-grid .field input { padding-right: 12px; }
+      .advanced-actions { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+      .advanced-actions .submit-button { width: auto; min-width: 210px; margin: 0; }
+      .advanced-note { margin: 0; color: #839087; font-size: 10px; line-height: 1.5; }
+      .json-result { margin-top: 22px; }
+      .json-result h3 { margin: 0 0 10px; font-size: 13px; }
+      .json-output { overflow: auto; min-height: 90px; margin: 0; padding: 17px; border: 1px solid #dce2d7; border-radius: 13px; background: #18362d; color: #e8f2df; font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .json-output.is-error { color: #ffd7c9; }
 
       .result-panel { position: relative; overflow: hidden; min-height: 438px; padding: clamp(22px, 3.4vw, 36px); background: #edf2e8; }
       .result-panel::before { content: ""; position: absolute; width: 260px; height: 260px; top: -128px; right: -90px; border: 1px solid rgba(94,130,91,.13); border-radius: 50%; box-shadow: 0 0 0 28px rgba(94,130,91,.035), 0 0 0 58px rgba(94,130,91,.03); }
@@ -145,6 +156,7 @@
         .workspace { grid-template-columns: 1fr; }
         .result-panel { min-height: 380px; }
         .how-section { grid-template-columns: 1fr; gap: 12px; }
+        .advanced-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
       @media (max-width: 520px) {
         .shell { width: min(100% - 24px, 1180px); }
@@ -163,6 +175,9 @@
         .measure-grid { gap: 11px; }
         .field input { height: 46px; font-size: 14px; }
         .species-strip { grid-template-columns: 1fr; }
+        .advanced-grid { gap: 11px; }
+        .advanced-actions { align-items: stretch; flex-direction: column; }
+        .advanced-actions .submit-button { width: 100%; }
         .species-card { padding: 11px 14px; }
         footer { flex-direction: column; }
       }
@@ -268,6 +283,39 @@
         </div>
       </section>
 
+      <section class="advanced-section" aria-labelledby="advanced-title">
+        <div class="section-heading" style="margin-top: 0">
+          <div><p class="section-kicker">Separate model input</p><h2 id="advanced-title">Enter all 10 CSV features.</h2></div>
+          <p class="section-note">Use this when you already have one complete row from the enhanced Iris CSV. The regular 4-measurement predictor above stays as it is.</p>
+        </div>
+        <form class="panel advanced-card" id="enhanced-form">
+          <div class="panel-title">
+            <div><h3>Enhanced CSV row</h3><p>Enter the values in the same order as the CSV columns.</p></div>
+            <span class="step-number" aria-hidden="true">10</span>
+          </div>
+          <div class="advanced-grid">
+            <div class="field"><label for="feature-0">1. Sepal length (cm)</label><input id="feature-0" name="feature0" type="number" step="any" value="5.1" required></div>
+            <div class="field"><label for="feature-1">2. Sepal width (cm)</label><input id="feature-1" name="feature1" type="number" step="any" value="3.5" required></div>
+            <div class="field"><label for="feature-2">3. Petal length (cm)</label><input id="feature-2" name="feature2" type="number" step="any" value="1.4" required></div>
+            <div class="field"><label for="feature-3">4. Petal width (cm)</label><input id="feature-3" name="feature3" type="number" step="any" value="0.2" required></div>
+            <div class="field"><label for="feature-4">5. Sepal area (cm²)</label><input id="feature-4" name="feature4" type="number" step="any" value="17.85" required></div>
+            <div class="field"><label for="feature-5">6. Petal area (cm²)</label><input id="feature-5" name="feature5" type="number" step="any" value="0.28" required></div>
+            <div class="field"><label for="feature-6">7. Sepal ratio</label><input id="feature-6" name="feature6" type="number" step="any" value="1.457142857142857" required></div>
+            <div class="field"><label for="feature-7">8. Petal ratio</label><input id="feature-7" name="feature7" type="number" step="any" value="7" required></div>
+            <div class="field"><label for="feature-8">9. Total length (cm)</label><input id="feature-8" name="feature8" type="number" step="any" value="6.5" required></div>
+            <div class="field"><label for="feature-9">10. Total width (cm)</label><input id="feature-9" name="feature9" type="number" step="any" value="3.7" required></div>
+          </div>
+          <div class="advanced-actions">
+            <button class="submit-button" id="enhanced-button" type="submit"><span id="enhanced-button-label">Predict with these 10 values</span><span class="submit-arrow" aria-hidden="true">â†—</span></button>
+            <p class="advanced-note">The sample values are filled in as an example. Replace them with one CSV row, then predict.</p>
+          </div>
+          <div class="json-result" aria-live="polite">
+            <h3>JSON response</h3>
+            <pre class="json-output" id="enhanced-json-output">Your Postman-style prediction response will appear here.</pre>
+          </div>
+        </form>
+      </section>
+
       <section class="how-section" id="how-it-works">
         <div><p class="section-kicker">A little transparency</p><h2>Four measurements become ten clues.</h2></div>
         <p>The model uses the four values you enter plus six derived features: sepal and petal area, two ratios, and total length and width. It compares that pattern with three Iris species. Confidence is the model's score, not a guarantee.</p>
@@ -290,6 +338,10 @@
       const resultError = document.querySelector('#result-error');
       const submitButton = document.querySelector('#predict-button');
       const buttonLabel = document.querySelector('#button-label');
+      const enhancedForm = document.querySelector('#enhanced-form');
+      const enhancedButton = document.querySelector('#enhanced-button');
+      const enhancedButtonLabel = document.querySelector('#enhanced-button-label');
+      const enhancedJsonOutput = document.querySelector('#enhanced-json-output');
       const speciesNames = ['Iris setosa', 'Iris versicolor', 'Iris virginica'];
       const flowerPhotos = [
         { src: 'https://upload.wikimedia.org/wikipedia/commons/9/96/Iris_setosa_at_Togiak%2C_United_States.jpg', credit: 'Photo: Philip Vanbergen / iNaturalist · CC0', page: 'https://commons.wikimedia.org/wiki/File:Iris_setosa_at_Togiak,_United_States.jpg' },
@@ -380,6 +432,30 @@
         } finally {
           submitButton.disabled = false;
           buttonLabel.textContent = 'Identify this flower';
+        }
+      });
+
+      enhancedForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        enhancedButton.disabled = true;
+        enhancedButtonLabel.textContent = 'Getting predictionâ€¦';
+        enhancedJsonOutput.classList.remove('is-error');
+        const values = Array.from({ length: 10 }, (_, index) => Number(enhancedForm.elements[`feature${index}`].value));
+        try {
+          const response = await fetch('/api/predict', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ inputs: [values] }),
+          });
+          const result = await response.json();
+          enhancedJsonOutput.textContent = JSON.stringify(result, null, 4);
+          if (!response.ok) enhancedJsonOutput.classList.add('is-error');
+        } catch (error) {
+          enhancedJsonOutput.textContent = JSON.stringify({ error: error.message || 'Prediction request failed.' }, null, 4);
+          enhancedJsonOutput.classList.add('is-error');
+        } finally {
+          enhancedButton.disabled = false;
+          enhancedButtonLabel.textContent = 'Predict with these 10 values';
         }
       });
     </script>
